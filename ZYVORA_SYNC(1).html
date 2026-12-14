@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081426">
+<title>ZYVORA SYNC</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081426;color:#eef5ff;font:16px system-ui,Arial,sans-serif}.app{max-width:520px;margin:auto;min-height:100vh;padding:20px 16px 30px;background:linear-gradient(155deg,#15385a,#081426 60%)}header{display:flex;align-items:center;gap:12px;margin:4px 0 22px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#50e0df,#7779ff);display:grid;place-items:center;color:#061426;font-size:24px;font-weight:900}h1{font-size:21px;letter-spacing:1.5px;margin:0}header small,.muted{color:#9fb4ce}.panel{background:#10243b;border:1px solid #284663;border-radius:18px;padding:16px;margin:14px 0}.eyebrow{font-size:11px;letter-spacing:1.5px;color:#8da9c8;font-weight:800;margin-bottom:9px}h2{font-size:17px;margin:0 0 12px}.recommend{font-size:15px;line-height:1.5;color:#d1e1f2}.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mode{background:#142e4a;border:1px solid #35516e;border-radius:13px;color:#f3f7ff;padding:12px 4px;font-weight:700}.mode.active{border-color:#54dce6;background:#17485a;color:#75edf1}.chat{height:225px;overflow:auto;display:flex;flex-direction:column;gap:9px;margin:8px 0 12px}.bubble{padding:11px 13px;border-radius:14px;max-width:88%;font-size:14px;line-height:1.45}.bot{background:#1c3855;align-self:flex-start}.user{background:#17617a;align-self:flex-end}.entry{display:flex;gap:8px}.entry input{min-width:0;flex:1;background:#09192c;border:1px solid #35516e;border-radius:12px;padding:12px;color:white;font:inherit}.entry button,.action{background:#4bd3df;color:#071526;border:0;border-radius:12px;padding:12px 15px;font-weight:800}.action{width:100%}.sliderrow{margin:12px 0}.sliderrow label{display:flex;justify-content:space-between;color:#c5d6e9;font-size:13px}.sliderrow input{width:100%;accent-color:#4bd3df}.muted{font-size:12px;line-height:1.5}.status{font-size:13px;color:#8ee6c0;margin-top:10px}
+</style></head>
+<body><main class="app">
+<header><div class="logo">Z</div><div><h1>ZYVORA SYNC</h1><small>AI Dynamic Environment Assistant</small></div></header>
+<section class="panel"><div class="eyebrow">YOUR CURRENT MODE</div><h2 id="modeTitle">Deep Work</h2><p class="recommend" id="modeText">Choose one priority, reduce distractions, and focus on one task at a time.</p><div class="modes"><button class="mode active" data-mode="Deep Work">🎯<br>Focus</button><button class="mode" data-mode="Creative Flow">💡<br>Creative</button><button class="mode" data-mode="Recovery">🌿<br>Recovery</button></div></section>
+<section class="panel"><div class="eyebrow">ENVIRONMENT CHECK-IN</div><h2>How is your surroundings?</h2>
+<div class="sliderrow"><label>Noise level <b><span id="noiseN">35</span> / 100</b></label><input id="noise" type="range" min="0" max="100" value="35"></div>
+<div class="sliderrow"><label>Room brightness <b><span id="lightN">60</span> / 100</b></label><input id="light" type="range" min="0" max="100" value="60"></div>
+<div class="sliderrow"><label>Screen time recently <b><span id="screenN">30</span> min</b></label><input id="screen" type="range" min="0" max="240" value="30"></div>
+<div class="sliderrow"><label>Social / activity load <b><span id="socialN">25</span> / 100</b></label><input id="social" type="range" min="0" max="100" value="25"></div>
+<button class="action" id="analyze">ANALYZE MY MOMENT</button><p class="muted">Manual demo inputs only. This file does not secretly access your microphone, location, contacts, or calendar.</p><div class="status" id="status"></div></section>
+<section class="panel"><div class="eyebrow">PERSONAL SYNC ASSISTANT</div><h2>Chat with ZYVORA</h2><div class="chat" id="chat"><div class="bubble bot">Hello! Tell me if you're studying, brainstorming, feeling distracted, or need a break. I'll suggest a mode.</div></div><div class="entry"><input id="message" placeholder="Type here…"><button id="send">Send</button></div><p class="muted">Offline demo assistant. Online AI, automatic sensor readings, calendar sync, and app controls are not connected yet.</p></section>
+<section class="panel"><div class="eyebrow">YOUR FOCUS PLACES</div><h2>Personal Heatmap</h2><p class="recommend">Save a place name after a good focus session. This demo keeps the list only while this page stays open.</p><div class="entry"><input id="place" placeholder="e.g. Study desk"><button id="savePlace">Save</button></div><div id="places" class="muted" style="margin-top:10px">No places saved yet.</div></section>
+<p class="muted" style="text-align:center">ZYVORA · Your day, in better rhythm.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const descriptions={'Deep Work':'Choose one priority, reduce distractions, and focus on one task at a time.','Creative Flow':'Try brainstorming, sketching, or exploring ideas without judging them too early.','Recovery':'Take a screen break, find a calmer setting, and give your attention time to reset.'};
+function setMode(m){$('modeTitle').textContent=m;$('modeText').textContent=descriptions[m];document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b.dataset.mode===m))}
+document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+[['noise','noiseN'],['light','lightN'],['screen','screenN'],['social','socialN']].forEach(([a,b])=>$(a).addEventListener('input',()=>$(b).textContent=$(a).value));
+$('analyze').onclick=()=>{let n=+$('noise').value,l=+$('light').value,s=+$('screen').value,a=+$('social').value;let m=(s>150||a>75||n>80)?'Recovery':(n<48&&l>40&&a<65)?'Deep Work':'Creative Flow';setMode(m);$('status').textContent='Suggested mode: '+m+'. This is a simple demo estimate based on your manual inputs.';addBot('I suggest '+m+'. '+descriptions[m])};
+function addBubble(t,c){let d=document.createElement('div');d.className='bubble '+c;d.textContent=t;$('chat').appendChild(d);$('chat').scrollTop=$('chat').scrollHeight}
+function answer(t){let q=t.toLowerCase();if(/tired|stress|overwhelm|break|थक|परेशान/.test(q))return 'Recovery may fit. Take a short break from the screen and choose a calmer activity.';if(/study|homework|focus|work|पढ़|पढ़|काम/.test(q))return 'Try Deep Work. Pick one small task and focus on it for 20–25 minutes, with optional notifications silenced.';if(/idea|creative|brainstorm|design/.test(q))return 'Try Creative Flow. Write down several ideas first; evaluate them afterwards.';return 'I can help choose Focus, Creative, or Recovery. Tell me what you are doing and whether you feel alert, distracted, or tired.'}
+function addBot(t){addBubble(t,'bot')}
+function send(){let t=$('message').value.trim();if(!t)return;addBubble(t,'user');$('message').value='';setTimeout(()=>addBot(answer(t)),120)}
+$('send').onclick=send;$('message').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+$('savePlace').onclick=()=>{let p=$('place').value.trim();if(!p)return;let d=document.createElement('div');d.textContent='📍 '+p;$('places').appendChild(d);$('place').value=''};
+</script></body></html>
